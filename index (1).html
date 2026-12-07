@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بضغطة — Start With A Click | خدمات الطالبات في الطائف</title>
+  <style>
+    :root {
+      --plum: #5E4B8B;
+      --plum-dark: #3B2D5E;
+      --plum-soft: #F4F1FA;
+      --plum-bdr: #DCD3EE;
+      --mint: #3AA69B;
+      --mint-soft: #EDF8F6;
+      --mint-bdr: #C3E6E0;
+      --peach: #DF827A;
+      --peach-soft: #FDF3F1;
+      --peach-bdr: #F2D4D0;
+      --honey: #D4963B;
+      --honey-soft: #FDF7EC;
+      --honey-bdr: #F0DDBE;
+      --bg: #FBFAFE;
+      --ink: #2E2742;
+      --muted: #69617E;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Noto Kufi Arabic', 'Noto Sans Arabic', 'Segoe UI', sans-serif; }
+    body { background: var(--bg); color: var(--ink); line-height: 1.65; }
+    .rtl { direction: rtl; unicode-bidi: embed; }
+    .top-bar { height: 7px; background: linear-gradient(90deg, var(--mint) 0%, var(--plum) 100%); }
+    header {
+      background: #FFFFFF;
+      border-bottom: 1.5px solid var(--plum-bdr);
+      padding: 14px 22px;
+    }
+    .header-tbl { width: 100%; border-collapse: collapse; }
+    .brand-icon {
+      display: inline-block; width: 42px; height: 42px; line-height: 42px; text-align: center;
+      border-radius: 12px; background: var(--plum); color: #fff; font-size: 20px; font-weight: bold;
+      vertical-align: middle; margin-left: 10px;
+    }
+    .brand-text { display: inline-block; vertical-align: middle; text-align: right; }
+    .brand-text h1 { font-size: 21px; font-weight: bold; color: var(--plum-dark); line-height: 1.15; }
+    .brand-text span { font-size: 12px; font-weight: bold; color: var(--mint); }
+    .city-pill {
+      display: inline-block; background: var(--mint-soft); color: var(--mint);
+      border: 1.5px solid var(--mint-bdr); padding: 6px 16px;
+      border-radius: 999px; font-weight: bold; font-size: 13px; direction: rtl;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 24px 16px 50px; }
+    .hero {
+      background: linear-gradient(135deg, var(--plum-soft) 0%, var(--mint-soft) 100%);
+      border: 1.5px solid var(--plum-bdr);
+      border-radius: 22px;
+      padding: 26px 22px;
+      text-align: center;
+      margin-bottom: 24px;
+      direction: rtl;
+    }
+    .hero h2 { font-size: 25px; font-weight: bold; color: var(--plum-dark); margin-bottom: 6px; }
+    .hero p { font-size: 15px; color: var(--muted); max-width: 650px; margin: 0 auto; }
+
+    .srv-table { width: 100%; border-collapse: separate; border-spacing: 10px; margin-bottom: 18px; }
+    .srv-cell { width: 25%; vertical-align: top; }
+    .srv-btn {
+      width: 100%; background: #FFFFFF; border: 2px solid var(--plum-bdr);
+      border-radius: 18px; padding: 16px 10px; cursor: pointer; text-align: center; direction: rtl;
+    }
+    .srv-btn .badge {
+      display: inline-block; width: 34px; height: 34px; line-height: 34px;
+      border-radius: 10px; font-weight: bold; font-size: 14px; color: #fff; margin-bottom: 8px;
+    }
+    .srv-btn .title { font-size: 14.5px; font-weight: bold; color: var(--ink); display: block; }
+    .srv-btn .sub { font-size: 12px; color: var(--muted); display: block; margin-top: 3px; }
+    .srv-btn.active[data-srv="print"] { background: var(--mint-soft); border-color: var(--mint); }
+    .srv-btn.active[data-srv="tutor"] { background: var(--plum-soft); border-color: var(--plum); }
+    .srv-btn.active[data-srv="cafe"]  { background: var(--peach-soft); border-color: var(--peach); }
+    .srv-btn.active[data-srv="study"] { background: var(--honey-soft); border-color: var(--honey); }
+
+    .calc-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--plum-bdr);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(59, 45, 94, 0.06);
+    }
+    .calc-header-tbl { width: 100%; border-bottom: 1.5px solid var(--plum-soft); padding-bottom: 12px; margin-bottom: 18px; }
+    .calc-header-tbl h3 { font-size: 19px; font-weight: bold; color: var(--plum-dark); direction: rtl; }
+    .badge-step {
+      display: inline-block; background: var(--mint-soft); color: var(--mint);
+      border: 1px solid var(--mint-bdr); padding: 4px 14px; border-radius: 999px;
+      font-weight: bold; font-size: 12.5px; direction: rtl;
+    }
+
+    .form-tbl { width: 100%; border-collapse: separate; border-spacing: 12px 0; margin-bottom: 20px; }
+    .form-tbl td { width: 33.33%; vertical-align: top; }
+    .field label { display: block; font-size: 13px; font-weight: bold; color: var(--plum-dark); margin-bottom: 6px; text-align: right; direction: rtl; }
+    .field select, .field input {
+      width: 100%; padding: 11px 12px; border-radius: 12px;
+      border: 1.5px solid var(--plum-bdr); background: var(--bg);
+      font-size: 13.5px; font-weight: bold; color: var(--ink); outline: none;
+      direction: rtl; text-align: right;
+    }
+    .field select:focus, .field input:focus { border-color: var(--plum); background: #FFFFFF; }
+
+    .summary-box {
+      background: var(--bg);
+      border: 1.5px solid var(--plum-bdr);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+    }
+    .sum-tbl { width: 100%; border-collapse: collapse; }
+    .sum-tbl td { padding: 9px 4px; border-bottom: 1px dashed var(--plum-bdr); font-size: 14.5px; font-weight: bold; }
+    .sum-tbl tr:last-child td { border-bottom: none; padding-top: 12px; font-size: 16px; color: var(--plum-dark); }
+    .sum-label { text-align: right; direction: rtl; width: 72%; }
+    .sum-val { text-align: left; direction: rtl; width: 28%; }
+    .fee-highlight { color: var(--mint); }
+
+    .cta-btn {
+      width: 100%; padding: 14px; border: none; border-radius: 14px;
+      background: var(--mint); color: #FFFFFF; font-size: 17px; font-weight: bold; cursor: pointer; direction: rtl;
+    }
+    .cta-btn:hover { background: var(--plum); }
+
+    .toast {
+      display: none; margin-top: 16px; background: var(--mint-soft);
+      border: 1.5px solid var(--mint); border-radius: 14px; padding: 15px 18px;
+      text-align: center; color: var(--plum-dark); font-weight: bold; font-size: 15px; direction: rtl;
+    }
+    @media (max-width: 720px) {
+      .srv-cell, .form-tbl td { display: block; width: 100%; margin-bottom: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar"></div>
+  <header>
+    <table class="header-tbl">
+      <tr>
+        <td style="text-align:left;">
+          <span class="city-pill">نخدم طالبات الجامعات والمدارس — الطائف</span>
+        </td>
+        <td style="text-align:right;">
+          <span class="brand-text">
+            <h1>بضغطة</h1>
+            <span>Start With A Click</span>
+          </span>
+          <span class="brand-icon">↖</span>
+        </td>
+      </tr>
+    </table>
+  </header>
+
+  <div class="container">
+    <section class="hero">
+      <h2>كل خدماتك الدراسية واليومية تبدأ بضغطة واحدة!</h2>
+      <p>اختاري الخدمة المطلوبة، حددي التفاصيل وموقعك في الطائف، واحسبي التكلفة الفورية خلال ثوانٍ معدودة.</p>
+    </section>
+
+    <table class="srv-table">
+      <tr>
+        <td class="srv-cell">
+          <button type="button" class="srv-btn" data-srv="study" onclick="selectService('study')">
+            <span class="badge" style="background:#D4963B;">04</span>
+            <span class="title">حجز قاعة مذاكرة</span>
+            <span class="sub">قاعات هادئة ومجهزة بالساعة</span>
+          </button>
+        </td>
+        <td class="srv-cell">
+          <button type="button" class="srv-btn" data-srv="cafe" onclick="selectService('cafe')">
+            <span class="badge" style="background:#DF827A;">03</span>
+            <span class="title">توصيل من الكافتيريا</span>
+            <span class="sub">قهوة ووجبات لبوابة الجامعة</span>
+          </button>
+        </td>
+        <td class="srv-cell">
+          <button type="button" class="srv-btn" data-srv="tutor" onclick="selectService('tutor')">
+            <span class="badge" style="background:#5E4B8B;">02</span>
+            <span class="title">حجز مدرسة / شرح</span>
+            <span class="sub">جلسات فردية أو جماعية</span>
+          </button>
+        </td>
+        <td class="srv-cell">
+          <button type="button" class="srv-btn active" data-srv="print" onclick="selectService('print')">
+            <span class="badge" style="background:#3AA69B;">01</span>
+            <span class="title">طباعة وتوصيل الملخصات</span>
+            <span class="sub">ملون / أسود + تغليف سلك</span>
+          </button>
+        </td>
+      </tr>
+    </table>
+
+    <div class="calc-card">
+      <table class="calc-header-tbl">
+        <tr>
+          <td style="text-align:left;"><span class="badge-step">حاسبة الطلب الفوري</span></td>
+          <td style="text-align:right;"><h3 id="srv-heading">طباعة وتوصيل الملخصات والبحوث</h3></td>
+        </tr>
+      </table>
+
+      <table class="form-tbl">
+        <tr>
+          <td class="field">
+            <label>موقع التوصيل / الحجز (الطائف)</label>
+            <select id="loc" onchange="recalc()">
+              <option value="6">جامعة الطائف — بوابة الطالبات 3</option>
+              <option value="6">جامعة الطائف — الكليات العلمية</option>
+              <option value="8">حي الحوية — السكن الجامعي</option>
+              <option value="8">حي الفيصلية / شهار — المدارس</option>
+            </select>
+          </td>
+          <td class="field">
+            <label id="opt2-label">عدد الصفحات</label>
+            <input type="number" id="qty" value="60" min="1" max="500" oninput="recalc()" />
+          </td>
+          <td class="field">
+            <label id="opt1-label">نوع الطباعة والتغليف</label>
+            <select id="opt1" onchange="recalc()"></select>
+          </td>
+        </tr>
+      </table>
+
+      <div class="summary-box">
+        <table class="sum-tbl">
+          <tr>
+            <td class="sum-val" id="base-val">18.00 ريال</td>
+            <td class="sum-label" id="base-desc">تكلفة الطباعة والتغليف</td>
+          </tr>
+          <tr>
+            <td class="sum-val" id="deliv-val">6.00 ريال</td>
+            <td class="sum-label" id="deliv-desc">رسوم التوصيل السريع داخل الطائف</td>
+          </tr>
+          <tr>
+            <td class="sum-val fee-highlight" id="fee-val">3.00 ريال</td>
+            <td class="sum-label">عمولة خدمة تطبيق بضغطة</td>
+          </tr>
+          <tr>
+            <td class="sum-val" id="total-val">27.00 ريال</td>
+            <td class="sum-label">الإجمالي النهائي الفوري (شامل الضريبة)</td>
+          </tr>
+        </table>
+      </div>
+
+      <button type="button" class="cta-btn" onclick="submitOrder()">تأكيد الطلب الآن بضغطة واحدة</button>
+      <div class="toast" id="toast"></div>
+    </div>
+  </div>
+
+  <script>
+    var CONFIG = {
+      print: {
+        title: "طباعة وتوصيل الملخصات والبحوث",
+        opt1Label: "نوع الطباعة والتغليف",
+        opt2Label: "عدد الصفحات",
+        defaultQty: 60,
+        baseDesc: "تكلفة الطباعة والتغليف",
+        delivDesc: "رسوم التوصيل السريع داخل الطائف",
+        fee: 3.0,
+        hasDelivery: true,
+        options: [
+          { name: "ملون + تغليف سلك (0.30 ريال/صفحة)", rate: 0.30 },
+          { name: "أبيض وأسود + تدبيس (0.15 ريال/صفحة)", rate: 0.15 },
+          { name: "ملون فاخر + تغليف حراري (0.45 ريال/صفحة)", rate: 0.45 }
+        ]
+      },
+      tutor: {
+        title: "حجز مدرسة خصوصية / جلسة شرح",
+        opt1Label: "نوع الجلسة التعليمية",
+        opt2Label: "عدد الساعات",
+        defaultQty: 2,
+        baseDesc: "رسوم الشرح الأكاديمي",
+        delivDesc: "رسوم الحجز الفوري",
+        fee: 12.0,
+        hasDelivery: false,
+        options: [
+          { name: "شرح فردي حضوري (65 ريال/ساعة)", rate: 65 },
+          { name: "شرح عن بُعد أونلاين (50 ريال/ساعة)", rate: 50 },
+          { name: "مراجعة مكثفة للاختبارات (75 ريال/ساعة)", rate: 75 }
+        ]
+      },
+      cafe: {
+        title: "توصيل القهوة والوجبات من الكافتيريا",
+        opt1Label: "الباقة المختارة",
+        opt2Label: "العدد",
+        defaultQty: 1,
+        baseDesc: "قيمة طلب الكافتيريا",
+        delivDesc: "رسوم التوصيل لبوابة الجامعة",
+        fee: 2.5,
+        hasDelivery: true,
+        options: [
+          { name: "قهوة اليوم + كرواسون طازج (19 ريال)", rate: 19 },
+          { name: "ايس سبانش لاتيه + ساندوتش (26 ريال)", rate: 26 },
+          { name: "وجبة فطور متكاملة للطالبة (24 ريال)", rate: 24 }
+        ]
+      },
+      study: {
+        title: "حجز قاعة مذاكرة هادئة ومجهزة",
+        opt1Label: "نوع القاعة",
+        opt2Label: "عدد الساعات",
+        defaultQty: 3,
+        baseDesc: "رسوم حجز القاعة",
+        delivDesc: "تجهيز ضيافة وواي فاي فائق السرعة",
+        fee: 8.0,
+        hasDelivery: false,
+        options: [
+          { name: "مكتب مذاكرة فردي هادئ (15 ريال/ساعة)", rate: 15 },
+          { name: "غرفة مذاكرة جماعية 4 طالبات (35 ريال/ساعة)", rate: 35 },
+          { name: "قاعة عرض وبروجكتر للمشاريع (45 ريال/ساعة)", rate: 45 }
+        ]
+      }
+    };
+
+    var currentSrv = "print";
+
+    function selectService(srv) {
+      currentSrv = srv;
+      var btns = document.querySelectorAll(".srv-btn");
+      for (var i = 0; i < btns.length; i++) {
+        if (btns[i].getAttribute("data-srv") === srv) {
+          btns[i].classList.add("active");
+        } else {
+          btns[i].classList.remove("active");
+        }
+      }
+      var cfg = CONFIG[srv];
+      document.getElementById("srv-heading").textContent = cfg.title;
+      document.getElementById("opt1-label").textContent = cfg.opt1Label;
+      document.getElementById("opt2-label").textContent = cfg.opt2Label;
+      document.getElementById("base-desc").textContent = cfg.baseDesc;
+      document.getElementById("deliv-desc").textContent = cfg.delivDesc;
+      var sel = document.getElementById("opt1");
+      var html = "";
+      for (var j = 0; j < cfg.options.length; j++) {
+        html += '<option value="' + j + '">' + cfg.options[j].name + '</option>';
+      }
+      sel.innerHTML = html;
+      document.getElementById("qty").value = cfg.defaultQty;
+      document.getElementById("toast").style.display = "none";
+      recalc();
+    }
+
+    function recalc() {
+      var cfg = CONFIG[currentSrv];
+      var optIdx = parseInt(document.getElementById("opt1").value || "0", 10);
+      var qty = Math.max(1, parseFloat(document.getElementById("qty").value || "1"));
+      var base = cfg.options[optIdx].rate * qty;
+      var locEl = document.getElementById("loc");
+      var deliv = cfg.hasDelivery ? parseFloat(locEl.value) : 0;
+      var fee = cfg.fee;
+      var total = base + deliv + fee;
+
+      document.getElementById("base-val").innerHTML = '<span dir="ltr">' + base.toFixed(2) + '</span> ريال';
+      document.getElementById("deliv-val").innerHTML = '<span dir="ltr">' + deliv.toFixed(2) + '</span> ريال';
+      document.getElementById("fee-val").innerHTML = '<span dir="ltr">' + fee.toFixed(2) + '</span> ريال';
+      document.getElementById("total-val").innerHTML = '<span dir="ltr">' + total.toFixed(2) + '</span> ريال';
+    }
+
+    function submitOrder() {
+      var total = document.getElementById("total-val").textContent;
+      var locEl = document.getElementById("loc");
+      var locText = locEl.options[locEl.selectedIndex].text;
+      var toast = document.getElementById("toast");
+      var orderNum = Math.floor(1000 + Math.random() * 9000);
+      toast.style.display = "block";
+      toast.innerHTML = "تم تأكيد طلبك رقم <strong>#" + orderNum + "</strong> بنجاح!<br>الموقع: " + locText + " &nbsp;|&nbsp; الإجمالي: <strong>" + total + "</strong> &nbsp;|&nbsp; الوقت المتوقع: 20 دقيقة";
+    }
+
+    selectService("print");
+  </script>
+</body>
+</html>
